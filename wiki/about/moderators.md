@@ -10,7 +10,17 @@ You can thank this team for keeping the streets clean.
 
 ## BombardToo
 
-**Roles:** Moderator
+Mapping sometimes. Browsing general alltimes. Currently a Global Ambassador for Virtual Market, which is like one of
+the largest virtual events ever, they have the Guinness records for it. If I'm not here then I'm likely on VRChat
+or playing board games. Or both!
+
+**Roles:** Mapper, Moderator
+
+<AboutLinks>
+
+[Twitter](https://twitter.com/BombardToo)
+
+</AboutLinks>
 
 ## Cyn
 
@@ -32,7 +42,7 @@ Mediocre BeatSaber player.
 
 ## fqrb
 
-**Roles:** Moderator
+**Roles:** Moderator, Support
 
 ## Hydrand
 
@@ -48,16 +58,14 @@ Camellia is SourPls
 
 ## iSmellFood
 
+Used to be good at the game, now washed. You might know me from my custom sabers \:\)
+
 **Roles:** Moderator, 3D Artists
-
-## oli
-
-**Roles:** Moderator
 
 ## overlap
 
-Has the amateur expertise to code JavaScript stuff but has no ideas. Balances out his
-free time, workaholic addiction, and funk addiction by helping with PCVR mods.
+They're prepared to fight back if an army of channel monitor bots swarm in, and they'll irradiate your ears with as much
+40's jazz as you can take. Or more.
 
 **Roles:** Moderator, Support
 
@@ -94,6 +102,8 @@ kinda vibing
 **Roles:** Moderator
 
 ## Yluem
+
+Model maker and student with a side project of music
 
 **Roles:** Moderator, 3D Artists
 
@@ -189,13 +199,13 @@ Pepega
 
 ### Jalapeña
 
-While I enjoy peace and quiet, I also enjoy looking out for people. I'm not dead.
+Diva retired 💋
 
 **Roles:** Moderator (Retired), Support
 
 <AboutLinks>
 
-[Github](https://github.com/IAMDEDJUSTTOGETFILES)
+[GitHub](https://github.com/IAMDEDJUSTTOGETFILES)
 
 </AboutLinks>
 
@@ -244,6 +254,19 @@ Any stroopwafels?
 <AboutLinks>
 
 [Twitch](https://twitch.tv/olafstad)
+
+</AboutLinks>
+
+### oli
+
+I broke my feet the day before I got support, its not related _I think_
+
+**Roles:** Support, Moderator (Retired)
+
+<AboutLinks>
+
+[YouTube](https://www.youtube.com/@gikmo8246)
+[GitHub](https://github.com/oli-ctrl)
 
 </AboutLinks>
 
