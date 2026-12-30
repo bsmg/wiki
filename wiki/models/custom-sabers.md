@@ -6,52 +6,62 @@ description: Information on how to get and use custom sabers in-game!
 
 # Custom Sabers
 
-## Installation
+## Getting Custom Sabers
 
-:::tip NOTE
-Sabers need to be made specifically for Quest or PC and are not interchangeable between the two. You can tell which platform
-a saber is for by the file extension. `.saber` files are for PC while Quest uses `.qsaber` or `.whacker` files.
+This section will cover information on custom saber files and mods.
+
+### Saber File Formats
+
+You may find different file types of different sabers, it's important to know where to use each type of saber file:
+
+- `.saber2` - made for game versions `1.44.2` and newer, only for PC currently
+- `.saber` - for PC only, works on game versions `1.44.1` and older
+- `.whacker` - same as `.saber` but for Quest, but supported on PC since `1.36.2`
+- `.qsaber` - old format exclusive to Quest
+
+### PC Installation
+
+The latest mod for custom sabers can be found in the `#pc-mods` channel in the [BSMG Discord](https://discord.gg/beatsabermods)
+or in your mod installer. There may be different mods available depending on the version of the game you're modding.
+
+::: warning
+You only need to install one mod, even if there are multiple available for the game version you are modding.
 :::
 
-### PC Sabers
+- SaberFactory is an in-depth mod with a detailed user interface and many customization options
+- CustomSabersLite has a more simple user interface while providing many of the features that most people need
+- CustomSabers is for old versions of Beat Saber and is less developed
 
-The latest mod for Custom Sabers is now called CustomSabersLite,
-and can be found in the [#pc-mods channel](https://discord.gg/beatsabermods) in the BSMG Discord
-or in your mod installer. Open your mod installer, select the CustomSabersLite mod, and click Install.
+If none of the above mods are available in your mod installer,
+then you could check their sources for potential early releases in the following links:
 
-:::tip NOTE
-CustomSabersLite is for 1.29.4 and above. If you are on 1.29.1, use the SaberFactory mod instead, found in your
-mod installer.
-:::
+- [CustomSabersLite releases](https://github.com/qqrz997/CustomSabersLite/releases) - [Installation Info](https://github.com/qqrz997/CustomSabersLite#manual-installation)
+- [SaberFactory releases](https://github.com/ToniMacaroni/SaberFactory/releases)
+- [Forks of SaberFactory for newer versions](https://github.com/ToniMacaroni/SaberFactory/forks)
 
-If it is not available in the above sources, you can check the
-[GitHub Page](https://github.com/qqrz997/CustomSabersLite/releases) for the mod, or visit the
-[SaberFactory Discord](https://discord.gg/PjD7WcChH3) for more information if you are using SaberFactory.
 Once you have downloaded the mod, put the mod in [your install folder](/faq/install-folder.md) to install it.
+You may also need additional dependencies, so check any available install instructions on the mods' pages.
 
-Once the mod is installed you will see a folder called `CustomSabers`
-in [your install folder](/faq/install-folder.md), this is where you should place the `*.saber` files you want to use.
+It is recommended to launch the game after installing the mod to launch the game and trying to find its menu to verify
+that it is working. Once the mod is installed you will see a folder called `CustomSabers` in
+[your install folder](/faq/install-folder.md), this is where you should place the saber files you want to use.
 
-You can download more sabers on [BeatMods](https://beatmods.com/assets), [BSManager](https://bsmanager.io),
+You can download more sabers using an in-game downloader mod such as ModelMenu,
+browse [BeatMods](https://beatmods.com/assets?type=saber_saber),
 or the [#pc-models channel](https://discord.gg/beatsabermods) in the BSMG Discord.
 
-### Quest Sabers
+### Quest Installation
 
 Custom Sabers for Quest are provided by the Qosmetics mod. The latest version can be found in the
 [#quest-mods channel](https://discord.gg/beatsabermods) in the BSMG Discord. Sabers are called `whackers` and are currently
 hosted in the [Qosmetics Community Discord](https://discord.gg/qosmetics). Legacy filetypes like `.qsaber` made for older
 versions can still be used. `.zip` files can also be used but will require you to extract **only** the `.qsaber`.
 
-:::tip NOTE
-`.whacker` files are supported on both PC and Quest using the CustomSabersLite mod on versions `1.36.2` and above!
-Install them like you would a normal `.saber` file. Note that `.qsaber` files are not supported on PC.
-:::
-
 ## Usage
 
 ### PC Users
 
-Inside the game in the main menu you will see on the left a `CUSTOM SABERS` or `CUSTOMSABERSLITE` button under
+Inside the game in the main menu you will see on the left a `CUSTOM SABERS` button under
 the `Mods` section.
 Pressing it will open up the menu you can use to select which sabers you want to use.
 
