@@ -1,230 +1,214 @@
 ---
 prev: false
 next: false
-description: MissRaynor's guide to making Custom Sabers!
+description: Guide for creating Custom Sabers
 ---
 
 # Custom Sabers Guide
 
-_MissRaynor's guide to making Custom Sabers._
+If you would like to create your own custom sabers for Beat Saber you're in the right place.
 
-::: danger
-If you're creating models for versions above 1.29.1, it's extremely important that you read the [Shader Migration Guide](./shader-migration.md)
-to avoid any shader issues
+:::tip NOTE
+This guide is targeted at the latest supported version of Beat Saber. While it is not recommended, if you want to create
+sabers for versions `1.44.1` and earlier, you need the outdated [MissRaynor's guide](../models/sabers-guide-old.md).  
 :::
-
-## Intro
-
-Since people are still having trouble with making custom sabers, we think that it's best to update our current tutorial.
-Thank you to angeliod0103 for making the previous guide. Additional contributions to this guide made by Bobbie and Mdot.
 
 ## Preparation
 
 YOU MUST HAVE:
 
-- Unity [2019.3.15f1](https://unity3d.com/get-unity/download/archive)
-  - You need to go to the tab that says `Unity 2019.x` and scroll down to 2019.3.15. This has to be installed with
-    [Unity Hub](https://unity3d.com/get-unity/download).
-  - Need a guide on how to install? [Check out this Unity guide to Unity Hub.](https://docs.unity3d.com/Manual/LicensesAndActivation.html)
-- [The Custom Saber Unity project.](https://bsmg.dev/LPe7w)
+- An installation of Unity. It is recommended to use the same version of Unity that Beat Saber is on.
+  - Start by installing [Unity Hub](https://unity3d.com/get-unity/download). If you need more information check the
+    [Unity Installation Guide](https://docs.unity.com/en-us/hub/install-hub)
+  - Download the correct version of unity from the [Unity Archive](https://unity.com/releases/editor/archive).
+    Click on `All Versions` if you can't find it.
+- A verified Custom Saber Unity project, we will be using the [CustomAssetProject](https://github.com/qqrz997/CustomAssetProject).
+  Information on how to get the project is detailed in its [README](https://github.com/qqrz997/CustomAssetProject#readme).
 - A 3d model file of the saber of your choice. The most common and acceptable file formats are .obj and .fbx files.
   You can download your saber from 3d model hosting/showcase sites like Sketchfab or turbosquid.
 
 Optional:
 
-- 3D modeling software: Blender is a good free option, or 3dsmax if you have a license for it (educational license is fine)
-- Image editor: [Photoshop](https://www.adobe.com/products/photoshop.html) or
-  [GIMP](https://www.gimp.org/downloads/) work if you want to make your own saber texture
-- The saber model used in [this tutorial.](https://bs.assistant.moe/Sabers/resources/Tutorial_Saber.zip)
+- A 3D modeling software like Blender is a good free option, or 3dsmax if you have a license for it
+  (educational license is fine).
+- An image editor such as [Photoshop](https://www.adobe.com/products/photoshop.html), [paint.net](https://paint.net/),
+  or [GIMP](https://www.gimp.org/downloads/) all work if you want to make your own saber texture.
 
-## Setup
+## Using the Project
 
-Extract the Custom Saber Unity project to your desired location.
+Once you've downloaded the zip, extract its contents to a sensible location, and move over to Unity Hub.
 
-### Importing and setting Unity version of the project
+### Unity Hub
 
-![Adding Custom Saber project](/.assets/images/models/sabers/01.png)
+First, check that you have the correct version of Unity installed. You can check this in the `Installs` tab on the left.
 
-The Custom Saber project should appear on the list. Make sure the Unity version is correct for the project.
+![Unity Installs](../.assets/images/models/sabers-urp/unity-installs.jpg)
 
-![Checking that the project version is correct](/.assets/images/models/sabers/02.png)
+To add the asset project, go to the `Projects` tab and use the add dropdown to add the project from disk.
+Locate the folder you extracted the project to and select the folder that contains the project files.
 
-![If the Unity version is incorrect, change this to match the project version.](/.assets/images/models/sabers/02-2.png)
+![Add Project](../.assets/images/models/sabers-urp/unity-add-project.jpg)
 
-### Opening and setting up the project in the Editor
+If you did it correctly the project will appear in the list and display the correct unity version. Clicking on this
+will open the project.
 
-Open the Custom Saber project, it should show up like this:
+![Viewing Unity Project](../.assets/images/models/sabers-urp/unity-projects.jpg)
 
-![Checking that the project shows up correctly](/.assets/images/models/sabers/03.png)
+### Inside the Project
 
-Check if the project is functional by double checking that the `Saber Exporter` shows up in the `Window` tab.
+Upon opening the project, you should see something like this:
 
-![Checking that project has a saber exporter](/.assets/images/models/sabers/04.png)
+![Asset Project View](../.assets/images/models/sabers-urp/asset-project.jpg)
 
-![Checking that the saber exporter works properly](/.assets/images/models/sabers/05.png)
+The first thing you'll want to do is set up your settings.
 
-The current scene should contain a GameObject called `TemplateSaber`.
+- Open settings with the settings button on the overlay or navigating to `Window/BS Asset Project/Project Settings`
+- Set your author name and Beat Saber path, which will be used to export the asset straight into your Beat Saber
+  installation
 
-![Red circle around TemplateSaber](/.assets/images/models/sabers/06.png)
+That's all for mandatory setup.
 
-If it's your first time opening this project, the Unity viewport will be very far away from the saber.
-To see the template saber in the viewport, doubleclick on the `TemplateSaber` GameObject.
+![Project Settings](../.assets/images/models/sabers-urp/project-settings.jpg)
 
-Click both the `RightSaber` and `LeftSaber` GameObjects and make sure that they have an `Event Manager` component attached.
+### Making the Saber
 
-![Checking that EventManager exists on the RightSaber object](/.assets/images/models/sabers/07.png)
+Now we can start setting up your custom saber. Since this isn't a modeling guide, we're assuming you already have a
+3D model ready. Your model is probably in the form of a `.obj` or `.fbx`.
 
-Now try exporting the Template Saber into your `CustomSabers` folder with the Saber Exporter.
+Drag the file into the Asset Explorer to import it. To make a prefab, right-click the model and then
+`Create > Prefab Variant`. Double-clicking the prefab will open it in the scene view.
 
-![Exporting TemplateSaber](/.assets/images/models/sabers/08.png)
+![Model Prefab](../.assets/images/models/sabers-urp/model-prefab.jpg)
 
-If the Template Saber appears and works properly ingame, setup is complete and you're ready for the next part.
+To get the right appearance, you'll need to use a material with a shader that is Beat Saber compatible. The project
+will have some included, but most people may want to use their own custom shaders. Beat Saber uses the alpha channel to
+create bloom post-processing. Normal opaque materials will have an alpha of 1, resulting in pure white.
 
-## Modeling
+- Create a material by right-clicking the Asset Explorer and then `Create > Material` then selecting its shader
+- Assign the material to your model by either dragging it to the model or selecting the mesh and assigning it directly
+  in the inspector
+- Your model should be pointing forward, which is in the same direction as the z-axis, or the blue arrow
 
-I won't go into detail about making a 3D model. If you don't have already have a model and want to learn how to make one,
-you can find tutorials here:
+The example is using a simple unlit shader for the saber handle, and a custom glowing shader for the blade.
 
-### Blender
+![Model Scene](../.assets/images/models/sabers-urp/model-scene.jpg)
 
-<YouTube url='https://www.youtube.com/watch?v=ICBP-7x7Chc' />
+We're going to briefly cover making a material for a custom trail. For a simple trail, all you need is an appropriate
+monochrome texture, which you could create in an image editing software and then importing it into Unity. Then, use a
+trail shader to create a new material using your texture.
 
-### 3DS Max
+![Trail Texture](../.assets/images/models/sabers-urp/trail-texture.jpg)
 
-<YouTube url='https://www.youtube.com/watch?v=DzBTcDY3_Q4' />
+When you import your trail texture you must set the `Wrap Mode` in its import settings to `Clamp`, otherwise the trail
+texture will have edges where you don't want them.
 
-Once the saber is done, you can export it by choosing File-Export,
-choosing the desired file format, and importing it into unity.
+![Trail Import Settings](../.assets/images/models/sabers-urp/trail-clamp.jpg)
 
-::: tip NOTE
-OBJ is best used for simple sabers. FBX is best used for complex sabers that have rigging or animations.
+Return to the scene view with the back button in the top left, and open Saber Tools from the overlay. From here we can
+create a functional template for our custom saber. Assign your prefab and your trail material.
+
+Note that you can have different templates for left and right sabers, but if you want your sabers to be the same, just
+use the left saber. Click `Create Template` when you're done.
+
+![Saber Tools Window](../.assets/images/models/sabers-urp/saber-tools.jpg)
+
+The box around the saber is roughly the scale of the default saber in game. You may have to alter the position or scale
+of your model slightly to fit the guides.
+
+![Saber Guides](../.assets/images/models/sabers-urp/saber-guides.jpg)
+
+Now you'll notice the saber blade is white, so let's give it some color. Changing the color of the material won't work,
+because both of your sabers in game will share the same material and end up the same color (unless that is your desire).
+
+Select the object you want to be colored - it must have a `MeshRenderer` component on it - and in the inspector go to
+`Add Component` and find `MaterialColorer`. The idea of this is to allow you to specify any shader property name on any
+material on your mesh and apply any color from the player's active color scheme to it.
+
+![Colorer](../.assets/images/models/sabers-urp/colorer.jpg)
+
+You will usually leave the defaults as they are, but remember to change the property name if your shader has a different
+name for its main color.
+
+Since this is a left saber we set `Color Scheme Type` to `Left Saber`, which should turn it red. If, like this, you only
+have a left saber, when the saber is created in-game, the right saber will use the opposite color scheme color
+automatically.
+
+![Colored Blade](../.assets/images/models/sabers-urp/colored-blade.jpg)
+
+It's worth noting that custom trails have their own `TrailColorer` component because we don't have access to the trail's
+mesh renderer in Unity. If you created the saber through the Saber Tools, it will have attached a colorer to the trail
+already.
+
+### Exporting
+
+Open the exporter window from the overlay. The exporter will look for any `SaberDescriptor` components in the scene and
+show them in a list.
+
+![Exporter Window](../.assets/images/models/sabers-urp/exporter.jpg)
+
+By clicking `Select` the object with the descriptor will be selected, use this to check the name,
+author name, cover image, and left or right sabers are correct.
+
+![Saber Descritor](../.assets/images/models/sabers-urp/saber-descriptor.jpg)
+
+If there are no issues, clicking `Export` should send the custom saber file over to your game. You can quickly launch
+Beat Saber from the overlay to test it.
+
+:::danger IMPORTANT
+You should also test your sabers in your VR headset, as the single-pass stereo rendering may have an undesired effect if
+you are using your own shaders
 :::
 
-![Exporting saber as FBX](/.assets/images/models/sabers/09.png)
+![In Game](../.assets/images/models/sabers-urp/in-game.jpg)
 
-::: tip NOTE
-You don't have to export both sabers if they both have the exact same shape.
-If they're identical, exporting one should be good enough.
-:::
-::: tip NOTE
-Merging meshes that share the same color/glowing attributes will help a LOT in the long run.
-:::
-
-## Unity
-
-To import the model into Unity, simply drag and drop it into the Assets window.
-Afterwards, line the saber up with the TemplateSaber. Video example:
-
-<YouTube url='https://www.youtube.com/watch?v=mphD87zOer4' />
-
-Next, you need to add Beat Saber compatible materials to your sabers.
-
-The Custom Sabers unity project comes with 4 different Beat Saber compatible shaders.
-Here are the main differences between them:
-
-- Lit glow is lit and has shadows. You can change the direction the light comes from and how strong it is
-- Metallic makes the material slightly darker and allows you to add a metallic reflection
-- Unlit glow is similar to lit glow but it doesn't have any lighting effects.
-- Unlit glow cutout dither is the same as unlit glow but allows you to add transparency to your material.
-
-The materials you use will depend on what traits you're looking for.
-
-::: warning WARNING
-Make sure you _ONLY_ use shaders that are compatible with Beat Saber. If you use a shader that isn't compatible
-(the Unity Standard shader, for example) your material will simply show up as white in-game.
-:::
-
-::: tip NOTE
-For more information on shader compatibility, visit the Advanced Shaders Properties section of this guide.
-:::
-
-Video example of applying materials:
-
-<YouTube url='https://www.youtube.com/watch?v=zKFCNJoQOWk' />
-
-You can add a texture to a material by dragging an image file in the texture slot.
-
-![Adding texture to saber](/.assets/images/models/sabers/10.png)
-
-::: tip NOTE
-The `Glow` slider modifies how bright the saber glows. Additionally, when the glow is above 0,
-that material will be affected by the player's custom colors.
-:::
-
-Once you've completed all of this, you can export your saber.
-Open up the `Saber Exporter` in the `Window` tab and then fill in the saber's name and author.
-
-![Exporting the saber and adding name + author](/.assets/images/models/sabers/11.png)
-
-Put your sabers in your `CustomSabers` folder and test them out in game. If they look good ingame, you're all done!
-
-::: tip NOTE
-**Once you've got your new sabers working**, [upload them to BeatMods](https://beatmods.com/create/asset)
+**Once you've got your new sabers working**, you can [upload them to BeatMods](https://beatmods.com/create/asset)
 if you want to share them with the world.
-:::
 
 ## Advanced
 
-This section covers things that aren't included in the main tutorial, such as how to add Events and Trails.
+This section will explain some mechanics that aren't part of the previous section.
 
-Other scripts are contained in `Assets/CustomSaber.dll`. Click on the little arrow to expand it.
-![Expanding CustomSaber.dll](/.assets/images/models/sabers/12.png)
+### Colorers
 
-### EventManager
+The `MaterialColorer` is briefly touched upon in the previous section but there are some more details worth covering.
 
-This component lets you set up an action when an event condition is met.
-This includes when you hit a note, miss a note, when you start a level, etc...
+- `Material Index` is for when the attached `MeshRenderer` has multiple materials.
+- This also means you can have any amount of `MaterialColorer` components attached to a single object
+- You can select an environment/light color, and enable `Use Color Boost Events`, which will automatically toggle the
+  color when the map's lights have a color boost event.
+- Multiplier color is always applied to the color given to the property
 
-To use it, click on the plus button to create a new event, drag the gameobject performing the action in the slot,
-and then choose the desired action.
+The `TrailColorer` is very similar to the `MaterialColorer` but the saber trail renderer acts slightly different because
+of its mesh's dynamic nature.
 
-If you want more information on events, read the [Events](./avatars-guide.md#events) section in the Custom Avatars guide.
+- Enabling `Apply To Vertex Color` will not only apply the color to the property, but also to the trail mesh's vertices.
+  If there are multiple colorers with this enabled, only the last colorer will matter
 
-![Adding an event](/.assets/images/models/sabers/13.png)
+### Event Manager
 
-### Every Nth Combo Filter
+The `EventManager` component can be added to your saber to activate certain triggers i.e. an animation when in-game
+events happen. This component should be added to the saber GameObject, but not the root/descriptor.
 
-This component lets you perform an action every N combo. It works the same as the `Event Manager`,
-but with the only trigger being every time you hit N combo.
+In addition, there are also the `ComboReachedEvent` and `EveryNthComboFilter` components that have events just like
+`EventManager` but also let you specify at what combo or at every number of combo to trigger the event.
 
-### Custom Trails
+### Custom Trail
 
-This component lets you change the default trail for sabers. For a comprehensive tutorial on how to use custom trails,
-check out [MDot's custom trail guide](https://mdotamaan.github.io/BeatSaber-CustomTrailsGuide/).
+The `CustomTrail` component can be used any number of times on a saber, and is used to tell the custom saber mod how
+to generate a trail.
+
+Each trail has `Top` and `Bottom` transforms. You should create two separate GameObjects and position them where you
+want the trail to start and end. This declares the position and width of the trail. The `Length` is the duration in
+seconds of how long it takes for the very end of the trail to travel to the saber's present position. The default
+saber uses a length of 0.4 seconds.
 
 ### Animation
 
-If you want your sabers to play a certain animation, you need to use an `Animator` component.This will allow you to better
-manage what animation you're making, in addition to letting you control how the animation transitions/triggers using the
-Event Manager. [More information on the animator component can be found in the unity docs here](https://docs.unity3d.com/Manual/class-AnimatorController.html).
-
-### Advanced Shader Properties
-
-If you want to modify your shaders to use Custom Colors without having to change the glow,
-it is possible to modify them support this.
-
-Add this snippet of code to your shader's `Properties` section. If you have another property named `_Color`,
-make sure to remove it!
-
-```hlsl
-_Color ("Color", Color) = (1,1,1,1)
-[MaterialToggle] _CustomColors("Custom Colors", Float) = 0
-```
-
-Now your materials should have a nice `Custom Colors` checkbox instead of custom color
-support depending on the currently set glow.
-
-Similarly, if you want to import a non-beatsaber shader to use it on a saber and want it
-to display correctly ingame, you need to strip the `Alpha` channel out.
-
-Each shader is different, so there's no universal approach to doing this. If you're not sure
-exactly how to do this, feel free to discuss the process in #pc-3d-modeling in the [Beat Saber Modding Group](https://discord.gg/beatsabermods).
+If you want your sabers to play a certain animation, you need to use an `Animator` component. This will allow you to
+better manage what animation you're making, in addition to letting you control how the animation transitions/triggers
+using the Event Manager. [More information on the animator component can be found in the unity docs here](https://docs.unity3d.com/Manual/class-AnimatorController.html).
 
 ### Materials
 
-For more advanced information on how to make materials, check out [gamesequence's guide to materials](./materials-guide.md).
-
-## Still Stuck?
-
-Check out this video created by Raz0rBeam and Parapass for a more visual walkthrough.
-<YouTube url='https://www.youtube.com/watch?v=YqpcNTpzW4A' />
+While it wasn't created for URP, some valuable information on making materials can be found in
+[gamesequence's guide to materials](./materials-guide.md).
